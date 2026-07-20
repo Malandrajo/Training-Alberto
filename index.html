@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Entreno">
+<meta name="theme-color" content="#0d0b1a">
+<title>Registro Entreno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#0d0b1a;
+  --surface:#171330;
+  --surface-2:#211a45;
+  --line:#2e2657;
+  --ink:#f3f0ff;
+  --muted:#9a90c4;
+  --accent:#e8559a;
+  --accent-2:#9b6bc5;
+  --good:#3ddc97;
+  --warn:#ffb454;
+  --bad:#ff6b6b;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;}
+body{padding-bottom:env(safe-area-inset-bottom);overscroll-behavior-y:contain;}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em;}
+
+/* Header */
+.app-head{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,rgba(13,11,26,.85));padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;backdrop-filter:blur(12px);}
+.brand{display:flex;align-items:center;justify-content:space-between;}
+.brand .logo{font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.08em;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.week-ctrl{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;}
+.week-ctrl button{background:none;border:none;color:var(--ink);font-size:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;}
+.week-ctrl button:active{background:var(--surface-2);}
+.week-ctrl .wk{font-family:'Barlow Condensed';font-weight:600;font-size:15px;min-width:74px;text-align:center;color:var(--muted);text-transform:uppercase;}
+.week-ctrl .wk b{color:var(--ink);}
+
+/* Day tabs */
+.days{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 4px;scrollbar-width:none;}
+.days::-webkit-scrollbar{display:none;}
+.day-tab{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;min-width:96px;}
+.day-tab .dt-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;}
+.day-tab .dt-name{font-family:'Barlow Condensed';font-weight:700;font-size:17px;text-transform:uppercase;}
+.day-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;}
+.day-tab.active .dt-lbl,.day-tab.active .dt-name{color:#fff;}
+
+/* Content */
+main{padding:14px 14px 90px;}
+.ex-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;}
+.ex-head{padding:13px 15px 11px;}
+.ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.ex-title-wrap{display:flex;gap:11px;align-items:center;min-width:0;}
+.ex-ico{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;}
+.ex-ico svg{width:26px;height:26px;stroke:var(--accent);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ex-name{font-family:'Barlow Condensed';font-weight:600;font-size:19px;line-height:1.05;}
+.ex-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);background:rgba(232,85,154,.12);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+.ex-meta{display:flex;gap:14px;margin-top:7px;flex-wrap:wrap;}
+.ex-meta span{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.ex-meta b{color:var(--ink);font-weight:600;}
+
+/* Sets table */
+.sets{padding:4px 10px 12px;}
+.set-row{display:grid;grid-template-columns:30px 1fr 1fr 1fr;gap:8px;align-items:center;padding:5px 4px;}
+.set-hdr{grid-template-columns:30px 1fr 1fr 1fr;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:2px 4px 4px;}
+.set-hdr .th{text-align:center;}
+.set-num{width:26px;height:26px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:14px;color:var(--muted);}
+.inp{width:100%;background:var(--surface-2);border:1px solid transparent;border-radius:9px;color:var(--ink);font-family:'Inter';font-size:16px;font-weight:600;text-align:center;padding:9px 2px;outline:none;transition:border-color .15s,background .15s;}
+.inp::placeholder{color:#5a5185;font-weight:400;}
+.inp:focus{border-color:var(--accent);background:#181235;}
+.inp.filled{background:rgba(155,107,197,.14);}
+.unit{position:relative;}
+.unit small{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--muted);pointer-events:none;}
+
+.add-set{width:100%;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:9px;padding:8px;font-size:12px;font-weight:600;margin-top:4px;font-family:'Inter';}
+.add-set:active{background:var(--surface-2);}
+.set-del{grid-column:1/-1;text-align:right;}
+
+/* progression note */
+.prog{display:flex;align-items:center;gap:6px;margin:2px 4px 0;font-size:11px;color:var(--muted);}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+
+/* empty */
+.empty{text-align:center;padding:60px 20px;color:var(--muted);}
+.empty h2{font-size:22px;color:var(--ink);margin:0 0 6px;}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.5);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* notes toggle */
+.notes-btn{background:none;border:none;color:var(--accent-2);font-size:11px;font-weight:600;padding:6px 4px 0;font-family:'Inter';}
+.notes-box{width:100%;margin-top:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-family:'Inter';font-size:14px;padding:8px 10px;resize:none;outline:none;}
+.hidden{display:none;}
+
+/* steps card */
+.steps-card{background:linear-gradient(135deg,rgba(232,85,154,.12),rgba(155,107,197,.12));border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;padding:14px 15px;display:flex;align-items:center;gap:14px;}
+.steps-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;}
+.steps-ico svg{width:26px;height:26px;stroke:var(--accent);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.steps-body{flex:1;min-width:0;}
+.steps-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;}
+.steps-goal{font-size:11px;color:var(--muted);margin-top:1px;}
+.steps-goal b{color:var(--accent-2);}
+.steps-inp{width:96px;background:var(--surface-2);border:1px solid transparent;border-radius:10px;color:var(--ink);font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-align:center;padding:8px 4px;outline:none;}
+.steps-inp:focus{border-color:var(--accent);}
+.steps-inp.filled{background:rgba(61,220,151,.14);}
+
+.progress-bar{height:3px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin:0 4px 12px;}
+.progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s;}
+</style>
+</head>
+<body>
+<div class="app-head">
+  <div class="brand">
+    <div class="logo">Entreno</div>
+    <div class="week-ctrl">
+      <button id="wkPrev">‹</button>
+      <div class="wk">SEM <b id="wkNum">1</b></div>
+      <button id="wkNext">›</button>
+    </div>
+  </div>
+</div>
+<div class="days" id="dayTabs"></div>
+<main>
+  <div class="progress-bar"><i id="progFill" style="width:0%"></i></div>
+  <div id="content"></div>
+</main>
+<div class="toast" id="toast">Guardado</div>
+
+<script>
+// ---- PROGRAMA (extraído del Excel del entrenador) ----
+const PROGRAM = {
+  days:[
+    {id:"torso",label:"Día 1",name:"Torso",exercises:[
+      {n:"Press ligeramente inclinado multipower",m:"Pectoral",t:"Multiart.",rest:"2-3'",sets:3,reps:"1x4-6 · 2x6-8",rir:2},
+      {n:"Press inclinado mancuernas (30º)",m:"Pectoral",t:"Multiart.",rest:"2-3'",sets:2,reps:"1x6-8 · 1x8-10",rir:1},
+      {n:"Jalón al pecho (neutro)",m:"Espalda",t:"Multiart.",rest:"2-3'",sets:3,reps:"1x6-8 · 2x8-12",rir:1},
+      {n:"Remo inclinado con mancuernas",m:"Espalda",t:"Multiart.",rest:"2-3'",sets:3,reps:"1x6-8 · 2x8-10",rir:1},
+      {n:"Elevaciones laterales unilat polea",m:"Deltoides medial",t:"Aislam.",rest:"60-90\"",sets:3,reps:"12-15",rir:0},
+      {n:"Curl predicador en máquina",m:"Bíceps",t:"Aislam.",rest:"1'30-2'",sets:3,reps:"12-15",rir:1},
+      {n:"Press francés barra Z",m:"Tríceps",t:"Aislam.",rest:"1'30-2'",sets:3,reps:"8-12",rir:1},
+    ]},
+    {id:"pierna",label:"Día 2",name:"Pierna",exercises:[
+      {n:"Gemelo en prensa",m:"Gemelo",t:"Aislam.",rest:"60-90\"",sets:3,reps:"1x15-20 + 2·RP",rir:0},
+      {n:"Aductor en máquina",m:"Aductor",t:"Aislam.",rest:"1'30-2'",sets:2,reps:"15-20",rir:1},
+      {n:"Curl femoral sentado máquina",m:"Femoral",t:"Aislam.",rest:"2-3'",sets:3,reps:"12-15",rir:1},
+      {n:"Sentadilla con barra",m:"Cuádriceps",t:"Multiart.",rest:"3-4'",sets:2,reps:"1x4-6 · 1x6-8",rir:2},
+      {n:"Prensa 45º",m:"Cuádriceps",t:"Multiart.",rest:"3-4'",sets:2,reps:"1x8-10 · 1x10-12",rir:2},
+      {n:"Hiperextensiones 45º (isquios+glúteo)",m:"Femoral",t:"Multiart.",rest:"2-3'",sets:2,reps:"12-15",rir:1},
+      {n:"Extensión cuádriceps en máquina",m:"Cuádriceps",t:"Aislam.",rest:"2-3'",sets:3,reps:"1x10-12 · 2x12-15",rir:1},
+      {n:"Crunch en banco declinado",m:"Core",t:"Aislam.",rest:"60-90\"",sets:3,reps:"12-15",rir:0},
+    ]},
+    {id:"empujes",label:"Día 3",name:"Empujes",exercises:[
+      {n:"Press muy inclinado sentado barra (desde pines)",m:"Deltoides ant.",t:"Multiart.",rest:"2-3'",sets:3,reps:"1x4-6 · 2x6-8",rir:2},
+      {n:"Press plano con mancuernas",m:"Pectoral",t:"Multiart.",rest:"2-3'",sets:2,reps:"8-10",rir:1},
+      {n:"Press inclinado en máquina",m:"Pectoral",t:"Multiart.",rest:"2-3'",sets:2,reps:"1x8-10 · 1x10-12",rir:1},
+      {n:"Elevaciones laterales mancuernas",m:"Deltoides medial",t:"Aislam.",rest:"1'30-2'",sets:3,reps:"1x10-14 · 2x15-20",rir:"1-0"},
+      {n:"Aperturas polea banco reclinado (60-70º)",m:"Pectoral",t:"Aislam.",rest:"1'30-2'",sets:2,reps:"12-15",rir:"1-0"},
+      {n:"Extensión polea alta agarre dual",m:"Tríceps",t:"Aislam.",rest:"1'30-2'",sets:3,reps:"8-12",rir:"1-0"},
+      {n:"Extensión tríceps trasnuca unilateral",m:"Tríceps",t:"Aislam.",rest:"60-90\"",sets:3,reps:"12-15",rir:"1-0"},
+    ]},
+    {id:"density",label:"Día 4",name:"Density",exercises:[
+      {n:"Crunch inverso en banco",m:"Core",t:"Aislam.",rest:"60-90\"",sets:2,reps:"10-20",rir:0},
+      {n:"Peso muerto rumano barra",m:"Femoral",t:"Multiart.",rest:"3-4'",sets:2,reps:"1x4-6 · 1x6-8",rir:2},
+      {n:"Jalón al pecho (neutro y amplio)",m:"Espalda",t:"Multiart.",rest:"2-3'",sets:3,reps:"1x8-10 · 2x10-12",rir:1},
+      {n:"Remo en punta con apoyo (neutro)",m:"Espalda",t:"Multiart.",rest:"2-3'",sets:3,reps:"1x6-8 · 2x8-10",rir:1},
+      {n:"Curl alterno mancuernas",m:"Bíceps",t:"Aislam.",rest:"1'30-2'",sets:3,reps:"10-12",rir:1},
+      {n:"Curl Bayesian unilateral",m:"Bíceps",t:"Aislam.",rest:"1'30\"",sets:3,reps:"2x12-15 + 1·RP",rir:1},
+      {n:"Curl femoral tumbado máquina",m:"Femoral",t:"Aislam.",rest:"2-3'",sets:2,reps:"12-15",rir:1},
+      {n:"Sentadilla búlgara mancuerna contralateral",m:"Cuádriceps",t:"Multiart.",rest:"2'/pierna",sets:2,reps:"1x8-10 · 1x10-12",rir:1},
+    ]},
+  ]
+};
+
+// ---- Estado ----
+const store = {
+  get(){ try{return JSON.parse(localStorage.getItem('entrenoData')||'{}');}catch(e){return {};} },
+  set(d){ localStorage.setItem('entrenoData', JSON.stringify(d)); }
+};
+let state = { week: parseInt(localStorage.getItem('curWeek')||'15'), day: PROGRAM.days[0].id };
+
+function key(w,dayId,exIdx){ return `w${w}_${dayId}_${exIdx}`; }
+
+// ---- Iconos por grupo muscular (SVG, offline) ----
+const ICONS = {
+  pectoral:'<svg viewBox="0 0 24 24"><path d="M4 7c3-1 5-1 8 0 3-1 5-1 8 0"/><path d="M4 7c0 5 2 8 8 9 6-1 8-4 8-9"/><path d="M12 8v8"/></svg>',
+  espalda:'<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M12 6c-3 0-6 1-8 4M12 6c3 0 6 1 8 4"/><path d="M12 12c-3 0-5 1-7 3M12 12c3 0 5 1 7 3"/></svg>',
+  cuadriceps:'<svg viewBox="0 0 24 24"><path d="M9 3v6l-2 12"/><path d="M15 3v6l2 12"/><path d="M9 9h6"/></svg>',
+  femoral:'<svg viewBox="0 0 24 24"><path d="M8 3c-1 5-1 9 1 13l-1 5"/><path d="M16 3c1 5 1 9-1 13l1 5"/><path d="M8 3h8"/></svg>',
+  gemelo:'<svg viewBox="0 0 24 24"><path d="M10 3v7c0 2-1 3-2 5l1 6"/><path d="M14 3v7c0 2 1 3 2 5l-1 6"/></svg>',
+  aductor:'<svg viewBox="0 0 24 24"><path d="M6 4l4 8-4 8"/><path d="M18 4l-4 8 4 8"/><path d="M10 12h4"/></svg>',
+  hombro:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-5 4-7 8-7s7 2 8 7"/></svg>',
+  biceps:'<svg viewBox="0 0 24 24"><path d="M6 14c0-4 2-6 5-6 4 0 5 3 5 6"/><path d="M6 14c0 4 3 6 5 6"/><circle cx="11" cy="11" r="2.5"/></svg>',
+  triceps:'<svg viewBox="0 0 24 24"><path d="M7 4v9c0 4 2 7 5 7"/><path d="M7 9h4"/><path d="M15 6l3 3-3 3"/></svg>',
+  core:'<svg viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h8"/></svg>',
+  default:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M4 9v6M20 9v6M6.5 12h11"/></svg>'
+};
+function muscleIcon(m){
+  const s=(m||'').toLowerCase();
+  if(s.includes('pect'))return ICONS.pectoral;
+  if(s.includes('espalda'))return ICONS.espalda;
+  if(s.includes('cuád')||s.includes('cuad'))return ICONS.cuadriceps;
+  if(s.includes('femoral')||s.includes('isquio'))return ICONS.femoral;
+  if(s.includes('gemelo'))return ICONS.gemelo;
+  if(s.includes('aductor'))return ICONS.aductor;
+  if(s.includes('deltoides')||s.includes('hombro'))return ICONS.hombro;
+  if(s.includes('bíceps')||s.includes('biceps'))return ICONS.biceps;
+  if(s.includes('tríceps')||s.includes('triceps'))return ICONS.triceps;
+  if(s.includes('core')||s.includes('abdomen'))return ICONS.core;
+  return ICONS.default;
+}
+
+// ---- Render ----
+const $ = s=>document.querySelector(s);
+const content = $('#content');
+
+function renderDayTabs(){
+  const wrap = $('#dayTabs'); wrap.innerHTML='';
+  PROGRAM.days.forEach(d=>{
+    const el = document.createElement('div');
+    el.className = 'day-tab'+(d.id===state.day?' active':'');
+    el.innerHTML = `<span class="dt-lbl">${d.label}</span><span class="dt-name">${d.name}</span>`;
+    el.onclick = ()=>{ state.day=d.id; renderDayTabs(); renderContent(); };
+    wrap.appendChild(el);
+  });
+}
+
+function renderContent(){
+  const data = store.get();
+  const day = PROGRAM.days.find(d=>d.id===state.day);
+  content.innerHTML='';
+  let totalFields=0, filledFields=0;
+
+  // Steps card
+  const stepsKey = `steps_w${state.week}_${day.id}`;
+  const stepsVal = data[stepsKey]!=null ? data[stepsKey] : '';
+  const stepsCard = document.createElement('div');
+  stepsCard.className='steps-card';
+  stepsCard.innerHTML=`
+    <div class="steps-ico"><svg viewBox="0 0 24 24"><path d="M9 4c-1.5 0-2.5 1.5-2 4 .4 2 .5 3.5 0 5-.5 1.5 0 3 1.5 3s2-1.5 1.5-3.5c-.3-1.2 0-2 .5-3.5"/><circle cx="8.5" cy="19.5" r="1.5"/><path d="M15 6c1.5.3 2 2 1.3 4.3-.6 2-.5 3.2.2 4.7.6 1.4 0 2.8-1.4 3s-2.2-1-1.8-3c.2-1.2 0-2-.6-3.4"/><circle cx="16" cy="20" r="1.5"/></svg></div>
+    <div class="steps-body">
+      <div class="steps-lbl">Pasos del día</div>
+      <div class="steps-goal">Objetivo <b>8.000</b> · media semanal</div>
+    </div>
+    <input class="steps-inp ${stepsVal!==''?'filled':''}" inputmode="numeric" placeholder="—" value="${stepsVal}" id="stepsInp">`;
+  content.appendChild(stepsCard);
+  const si = stepsCard.querySelector('#stepsInp');
+  si.addEventListener('input',e=>{
+    const d=store.get(); d[stepsKey]=e.target.value; store.set(d);
+    e.target.classList.toggle('filled', e.target.value!=='');
+    debouncedToast();
+  });
+
+  day.exercises.forEach((ex,exIdx)=>{
+    const k = key(state.week, day.id, exIdx);
+    const saved = data[k] || { sets:[], notes:'' };
+    // ensure at least prescribed sets exist as rows
+    const rowCount = Math.max(ex.sets, saved.sets.length);
+
+    const card = document.createElement('div');
+    card.className='ex-card';
+
+    let rows='';
+    for(let i=0;i<rowCount;i++){
+      const s = saved.sets[i]||{};
+      const wf = s.weight!=null&&s.weight!==''?'filled':'';
+      const rf = s.reps!=null&&s.reps!==''?'filled':'';
+      const irf = s.rir!=null&&s.rir!==''?'filled':'';
+      totalFields+=3;
+      if(wf)filledFields++; if(rf)filledFields++; if(irf)filledFields++;
+      rows+=`<div class="set-row">
+        <div class="set-num">${i+1}</div>
+        <div class="unit"><input class="inp ${wf}" inputmode="decimal" placeholder="—" value="${s.weight??''}" data-k="${k}" data-i="${i}" data-f="weight"><small>kg</small></div>
+        <input class="inp ${rf}" inputmode="numeric" placeholder="—" value="${s.reps??''}" data-k="${k}" data-i="${i}" data-f="reps">
+        <input class="inp ${irf}" inputmode="numeric" placeholder="—" value="${s.rir??''}" data-k="${k}" data-i="${i}" data-f="rir">
+      </div>`;
+    }
+
+    card.innerHTML=`
+      <div class="ex-head">
+        <div class="ex-top">
+          <div class="ex-title-wrap">
+            <div class="ex-ico">${muscleIcon(ex.m)}</div>
+            <div class="ex-name">${ex.n}</div>
+          </div>
+          <div class="ex-tag">${ex.m}</div>
+        </div>
+        <div class="ex-meta">
+          <span>🎯 <b>${ex.reps}</b></span>
+          <span>RIR <b>${ex.rir}</b></span>
+          <span>⏱ <b>${ex.rest}</b></span>
+          <span>${ex.t}</span>
+        </div>
+      </div>
+      <div class="sets">
+        <div class="set-row set-hdr">
+          <div></div><div class="th">Peso</div><div class="th">Reps</div><div class="th">RIR</div>
+        </div>
+        ${rows}
+        <button class="add-set" data-k="${k}">+ añadir serie</button>
+        <button class="notes-btn" data-notes="${k}">＋ nota</button>
+        <textarea class="notes-box hidden" id="notes_${k}" placeholder="Sensaciones, ajustes, dolor…">${saved.notes||''}</textarea>
+      </div>`;
+    content.appendChild(card);
+  });
+
+  // progress bar
+  const pct = totalFields? Math.round(filledFields/totalFields*100):0;
+  $('#progFill').style.width = pct+'%';
+
+  bindInputs();
+}
+
+function bindInputs(){
+  content.querySelectorAll('.inp').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      const {k,i,f}=e.target.dataset;
+      const data=store.get();
+      if(!data[k]) data[k]={sets:[],notes:''};
+      while(data[k].sets.length<=+i) data[k].sets.push({});
+      data[k].sets[+i][f]=e.target.value;
+      store.set(data);
+      e.target.classList.toggle('filled', e.target.value!=='');
+      debouncedToast();
+      updateProgress();
+    });
+  });
+  content.querySelectorAll('.add-set').forEach(b=>{
+    b.onclick=()=>{
+      const k=b.dataset.k; const data=store.get();
+      if(!data[k]) data[k]={sets:[],notes:''};
+      data[k].sets.push({});
+      store.set(data); renderContent();
+    };
+  });
+  content.querySelectorAll('.notes-btn').forEach(b=>{
+    b.onclick=()=>{ const ta=document.getElementById('notes_'+b.dataset.notes); ta.classList.toggle('hidden'); if(!ta.classList.contains('hidden'))ta.focus(); };
+  });
+  content.querySelectorAll('.notes-box').forEach(ta=>{
+    ta.addEventListener('input',e=>{
+      const k=e.target.id.replace('notes_','');
+      const data=store.get();
+      if(!data[k]) data[k]={sets:[],notes:''};
+      data[k].notes=e.target.value;
+      store.set(data); debouncedToast();
+    });
+  });
+}
+
+function updateProgress(){
+  const data=store.get();
+  const day=PROGRAM.days.find(d=>d.id===state.day);
+  let t=0,f=0;
+  day.exercises.forEach((ex,exIdx)=>{
+    const k=key(state.week,day.id,exIdx);
+    const saved=data[k]||{sets:[]};
+    const rc=Math.max(ex.sets,saved.sets.length);
+    for(let i=0;i<rc;i++){const s=saved.sets[i]||{};['weight','reps','rir'].forEach(fl=>{t++;if(s[fl]!=null&&s[fl]!=='')f++;});}
+  });
+  $('#progFill').style.width=(t?Math.round(f/t*100):0)+'%';
+}
+
+// toast
+let toastTimer;
+function debouncedToast(){
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{
+    const t=$('#toast'); t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),900);
+  },400);
+}
+
+// week nav
+$('#wkPrev').onclick=()=>{ if(state.week>15){state.week--;save();} };
+$('#wkNext').onclick=()=>{ if(state.week<60){state.week++;save();} };
+function save(){ $('#wkNum').textContent=state.week; localStorage.setItem('curWeek',state.week); renderContent(); }
+
+// init
+$('#wkNum').textContent=state.week;
+renderDayTabs();
+renderContent();
+
+// register SW
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
