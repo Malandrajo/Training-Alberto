@@ -15,36 +15,31 @@
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
-  --bg:#0d0b1a;
-  --surface:#171330;
-  --surface-2:#211a45;
-  --line:#2e2657;
-  --ink:#f3f0ff;
-  --muted:#9a90c4;
-  --accent:#e8559a;
-  --accent-2:#9b6bc5;
-  --good:#3ddc97;
-  --warn:#ffb454;
-  --bad:#ff6b6b;
-  --radius:16px;
+  --bg:#0d0b1a;--surface:#171330;--surface-2:#211a45;--line:#2e2657;--ink:#f3f0ff;--muted:#9a90c4;
+  --accent:#e8559a;--accent-2:#9b6bc5;--good:#3ddc97;--warn:#ffb454;--bad:#ff6b6b;--radius:16px;
+  --p-up2:#6aa84f;--p-up1:#b6d7a8;--p-eq:#ffff00;--p-dn1:#ea9999;--p-dn2:#cc0000;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;}
 body{padding-bottom:env(safe-area-inset-bottom);overscroll-behavior-y:contain;}
 h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em;}
+a{color:var(--accent-2);}
 
 /* Header */
-.app-head{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,rgba(13,11,26,.85));padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;backdrop-filter:blur(12px);}
-.brand{display:flex;align-items:center;justify-content:space-between;}
+.app-head{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,rgba(13,11,26,.85));padding:calc(env(safe-area-inset-top) + 14px) 18px 10px;backdrop-filter:blur(12px);}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .brand .logo{font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.08em;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
 .week-ctrl{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;}
 .week-ctrl button{background:none;border:none;color:var(--ink);font-size:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;}
 .week-ctrl button:active{background:var(--surface-2);}
 .week-ctrl .wk{font-family:'Barlow Condensed';font-weight:600;font-size:15px;min-width:74px;text-align:center;color:var(--muted);text-transform:uppercase;}
 .week-ctrl .wk b{color:var(--ink);}
+.blocks{display:flex;gap:6px;margin-top:10px;}
+.blk{flex:1;background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:7px 8px;font-family:'Barlow Condensed';font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;}
+.blk.active{color:#fff;border-color:var(--accent);background:rgba(232,85,154,.15);}
 
 /* Day tabs */
-.days{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 4px;scrollbar-width:none;}
+.days{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 4px;scrollbar-width:none;}
 .days::-webkit-scrollbar{display:none;}
 .day-tab{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;min-width:96px;}
 .day-tab .dt-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;}
@@ -52,7 +47,6 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em;}
 .day-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;}
 .day-tab.active .dt-lbl,.day-tab.active .dt-name{color:#fff;}
 
-/* Content */
 main{padding:14px 14px 90px;}
 .ex-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;}
 .ex-head{padding:13px 15px 11px;}
@@ -65,11 +59,14 @@ main{padding:14px 14px 90px;}
 .ex-meta{display:flex;gap:14px;margin-top:7px;flex-wrap:wrap;}
 .ex-meta span{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;}
 .ex-meta b{color:var(--ink);font-weight:600;}
+.ex-links{display:flex;gap:14px;margin-top:6px;}
+.ex-links button,.ex-links a{background:none;border:none;padding:0;color:var(--accent-2);font-size:11.5px;font-weight:600;font-family:'Inter';text-decoration:none;}
+.tips{margin-top:8px;font-size:12.5px;line-height:1.45;color:#cfc8ee;background:var(--surface-2);border-radius:10px;padding:9px 11px;}
 
-/* Sets table */
 .sets{padding:4px 10px 12px;}
 .set-row{display:grid;grid-template-columns:30px 1fr 1fr 1fr;gap:8px;align-items:center;padding:5px 4px;}
-.set-hdr{grid-template-columns:30px 1fr 1fr 1fr;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:2px 4px 4px;}
+.set-row.b3{grid-template-columns:30px 1fr 1fr 22px;}
+.set-hdr{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:2px 4px 4px;}
 .set-hdr .th{text-align:center;}
 .set-num{width:26px;height:26px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:14px;color:var(--muted);}
 .inp{width:100%;background:var(--surface-2);border:1px solid transparent;border-radius:9px;color:var(--ink);font-family:'Inter';font-size:16px;font-weight:600;text-align:center;padding:9px 2px;outline:none;transition:border-color .15s,background .15s;}
@@ -78,29 +75,19 @@ main{padding:14px 14px 90px;}
 .inp.filled{background:rgba(155,107,197,.14);}
 .unit{position:relative;}
 .unit small{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--muted);pointer-events:none;}
-
-.add-set{width:100%;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:9px;padding:8px;font-size:12px;font-weight:600;margin-top:4px;font-family:'Inter';}
+.pdot{width:14px;height:14px;border-radius:50%;justify-self:center;border:1px solid var(--line);}
+.row-actions{display:flex;gap:8px;margin-top:4px;}
+.add-set{flex:1;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:9px;padding:8px;font-size:12px;font-weight:600;font-family:'Inter';}
 .add-set:active{background:var(--surface-2);}
-.set-del{grid-column:1/-1;text-align:right;}
-
-/* progression note */
-.prog{display:flex;align-items:center;gap:6px;margin:2px 4px 0;font-size:11px;color:var(--muted);}
-.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
-
-/* empty */
+.add-set:disabled{opacity:.35;}
 .empty{text-align:center;padding:60px 20px;color:var(--muted);}
-.empty h2{font-size:22px;color:var(--ink);margin:0 0 6px;}
 
-/* toast */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.5);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-/* notes toggle */
 .notes-btn{background:none;border:none;color:var(--accent-2);font-size:11px;font-weight:600;padding:6px 4px 0;font-family:'Inter';}
 .notes-box{width:100%;margin-top:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-family:'Inter';font-size:14px;padding:8px 10px;resize:none;outline:none;}
 .hidden{display:none;}
 
-/* steps card */
 .steps-card{background:linear-gradient(135deg,rgba(232,85,154,.12),rgba(155,107,197,.12));border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;padding:14px 15px;display:flex;align-items:center;gap:14px;}
 .steps-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;}
 .steps-ico svg{width:26px;height:26px;stroke:var(--accent);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
@@ -111,9 +98,36 @@ main{padding:14px 14px 90px;}
 .steps-inp{width:96px;background:var(--surface-2);border:1px solid transparent;border-radius:10px;color:var(--ink);font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-align:center;padding:8px 4px;outline:none;}
 .steps-inp:focus{border-color:var(--accent);}
 .steps-inp.filled{background:rgba(61,220,151,.14);}
-
 .progress-bar{height:3px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin:0 4px 12px;}
 .progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s;}
+
+/* generic panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;margin-bottom:12px;}
+.panel h3{margin:0 0 4px;font-size:19px;text-transform:uppercase;}
+.panel p{margin:4px 0 10px;font-size:12.5px;line-height:1.45;color:var(--muted);}
+.panel p b{color:var(--ink);}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.field label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;}
+.field input,.field textarea{background:var(--surface-2);border:1px solid transparent;border-radius:10px;color:var(--ink);font-family:'Inter';font-size:16px;padding:10px 11px;outline:none;width:100%;}
+.field input:focus,.field textarea:focus{border-color:var(--accent);}
+.field textarea{resize:vertical;min-height:70px;font-size:14px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none;color:#fff;border-radius:11px;padding:11px 14px;font-family:'Inter';font-weight:700;font-size:14px;width:100%;}
+.btn.sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);}
+.btn:active{opacity:.8;}
+.cellrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);}
+.cellrow:first-of-type{border-top:none;}
+.cellrow .ref{font-family:'Barlow Condensed';font-weight:700;font-size:17px;color:var(--accent);min-width:46px;}
+.cellrow .what{flex:1;min-width:0;font-size:12.5px;}
+.cellrow .what small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cellrow button:disabled{opacity:.3;}
+.cellrow button{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:600;font-family:'Inter';}
+.legend{display:grid;grid-template-columns:14px 1fr;gap:6px 9px;align-items:center;font-size:12px;color:#cfc8ee;}
+.legend i{width:14px;height:14px;border-radius:50%;display:block;}
+.seg{display:flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:3px;}
+.seg button{flex:1;background:none;border:none;color:var(--muted);padding:8px;border-radius:8px;font-family:'Inter';font-weight:600;font-size:13px;}
+.seg button.on{background:var(--surface);color:var(--ink);}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(61,220,151,.15);color:var(--good);margin-left:6px;vertical-align:middle;}
 </style>
 </head>
 <body>
@@ -126,16 +140,20 @@ main{padding:14px 14px 90px;}
       <button id="wkNext">›</button>
     </div>
   </div>
+  <div class="blocks" id="blockTabs"></div>
 </div>
 <div class="days" id="dayTabs"></div>
 <main>
-  <div class="progress-bar"><i id="progFill" style="width:0%"></i></div>
+  <div class="progress-bar" id="progWrap"><i id="progFill" style="width:0%"></i></div>
   <div id="content"></div>
 </main>
 <div class="toast" id="toast">Guardado</div>
 
 <script>
-// ---- PROGRAMA (extraído del Excel del entrenador) ----
+// =====================================================================
+//  BLOQUE 2 (Torso / Pierna / Empujes / Density) — semanas 15+
+//  Se mantiene igual que antes para no perder los datos guardados.
+// =====================================================================
 const PROGRAM = {
   days:[
     {id:"torso",label:"Día 1",name:"Torso",exercises:[
@@ -179,16 +197,35 @@ const PROGRAM = {
   ]
 };
 
+// =====================================================================
+//  BLOQUE 3 — extraído de la hoja "REGISTRO ENTRENO" del entrenador.
+//  row = fila de la 1ª serie en la hoja; wk[n] = objetivo de la semana n+1.
+// =====================================================================
+const B3 = {"id":"b3","name":"Bloque 3","weeks":14,"stepsGoal":"6.000 - 8.000","cardioGoal":"1-2 x semana · día de descanso · 25-30 min · intensidad moderada","days":[{"id":"d1","label":"Día 1","name":"Full body","headRow":21,"notesRow":76,"rpeRow":77,"exercises":[{"n":"Press banca","cat":"Multiarticular","m":"Pectoral","rest":"2-3'","video":"https://youtu.be/bGoWxXDW7s0","tips":"Agarre medio (algo mas amplio a tus hombros), colocándote llevando tus hombros ligeramente hacia atrás (retracción) y pensando en \"romper la barra\" quedando tus codos sobre 45-60º respecto a tu torso.","row":24,"wk":[{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"2-1"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"2-1"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1-0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1-0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1-0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1-0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1-0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"1-0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"0"},{"sets":3,"reps":"1x4-6 · 2x6-8","rir":"0"}],"maxRows":6},{"n":"Remo Hammer prono con apoyo","cat":"Multiarticular","m":"Espalda","rest":"2-3'","video":"https://www.youtube.com/watch?v=JwbRwT_oWP0&pp=ygUVaXNvbGF0ZXJhbCBoYW1tZXIgcm93","tips":"Agarre PRONO, codos se quedan sobre 45º, intención de retraer tus escapulas y redondearte en bajada","row":30,"wk":[{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"}],"maxRows":5},{"n":"Extensión polea alta agarre dual","cat":"Aislamiento","m":"Tríceps","rest":"1'30\" - 2'","video":"https://youtube.com/shorts/HHo4mgYuMvc","tips":"Ligera inclinación de cuerpo hacia polea, con agarre tipo Z si no tienes disponible este","row":35,"wk":[{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"2-1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1-0"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"1-0"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"0"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"0"},{"sets":4,"reps":"3x12-15 · +1DS","rir":"0"}],"maxRows":5},{"n":"Curl alterno manc","cat":"Aislamiento","m":"Bíceps","rest":"1'30\" - 2'","video":"https://youtu.be/7PoVpsO_DSM","tips":"Ligera inclinacion de tu torso hacia el lado que trabaja, rotando tu agarre al hacer subida, terminando con la palma de tu mano mirando hacia el techo","row":40,"wk":[{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"0"},{"sets":4,"reps":"3x8-12 · +1*DS","rir":"0"}],"maxRows":6},{"n":"Curl femoral tumbado maquina","cat":"Aislamiento","m":"Femoral/isquios","rest":"2-3'","video":"https://youtu.be/EmXZvSP0Tbg","tips":"Empujar cadera contra apoyo para evitar que se eleve","row":50,"wk":[{"sets":3,"reps":"2x10-14 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"},{"sets":3,"reps":"2x10-14 · +1*DS","rir":"0"}],"maxRows":5},{"n":"Prensa 45º","cat":"Multiarticular","m":"Cuádriceps","rest":"3-4'","video":"https://www.instagram.com/p/CIylO0Wl9mE/?utm_source=ig_web_copy_link","tips":"Prensa lineal 45º, pies parte baja buscando maximo recorrido y avance de nuestra rodilla (enfasis cuads)","row":55,"wk":[{"sets":3,"reps":"2x10-14 · +1*DS","rir":"1"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"0"}],"maxRows":6}]},{"id":"d2","label":"Día 2","name":"Torso","headRow":79,"notesRow":134,"rpeRow":135,"exercises":[{"n":"Press banca inclinado en multipower","cat":"Multiarticular","m":"Pectoral","rest":"2-3'","video":"https://youtu.be/x-uCj3eSDBk","tips":"Inclinación sobre 45º en banco, agarre algo mas amplio a tus hombros, bajar hasta poder mantener hombros con ligera retracción y evitando que se vayan hacia delante o roten internamente (intención de expandir tu caja torácica al bajar)","row":82,"wk":[{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"2-1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"2-1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":3,"reps":"1x6-8 · 2x8-10","rir":"0"}],"maxRows":6},{"n":"Jalón al pecho (neutro)","cat":"Multiarticular","m":"Espalda","rest":"2-3'","video":"https://youtu.be/F96eBmGvjmY","tips":"Intención de traccionar desde codo hacia cadera sin que este sobrepase la línea media de tu torso. Pensar en \"meter culo\" para evitar arquearte en el movimiento","row":88,"wk":[{"sets":2,"reps":"1x6-8 · 1x8-10","rir":"1"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"1"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"1-0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"},{"sets":2,"reps":"1x6-8 · 2x8-10","rir":"0"}],"maxRows":5},{"n":"Press horizontal en máquina placas (prono)","cat":"Multiarticular","m":"Pectoral","rest":"2-3'","video":"https://youtube.com/shorts/LgiZxxaxOYU?feature=share","tips":"Agarre PRONO, codos quedan algo por debajo de hombros, intención de empujar juntando tus manos","row":93,"wk":[{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"0"},{"sets":4,"reps":"1x8-10 · 2x10-12 · +1*DS","rir":"0"}],"maxRows":5},{"n":"Remo inclinado con mancuernas","cat":"Multiarticular","m":"Espalda","rest":"2-3'","video":"https://youtu.be/mqVprC4OePc","tips":"Manteniendo torso sobre 45-60º inclinación, traccionar desde codo hacia cadera y hacia afuera, permitiendo que las mancuernas se junten por delante de tus piernas y se separen ligeramente al hacer traccion","row":98,"wk":[{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"1-0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"1-0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"1-0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"1-0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"},{"sets":3,"reps":"2x8-10 · 1x10-12","rir":"0"}],"maxRows":5},{"n":"Elevaciones laterales mancuernas","cat":"Aislamiento","m":"Deltoides medial","rest":"1'30\" - 2'","video":"https://youtu.be/dcmDCyf6akM","tips":"Intención de separar mancuernas hacia los lados, liger inclinación de tu torso, haciendo que codos queden algo por delante de este","row":103,"wk":[{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":""},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"1-0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"1-0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"},{"sets":3,"reps":"3x12-15 + 1*DS","rir":"0"}],"maxRows":5},{"n":"Curl biceps manc banco inclinado","cat":"Aislamiento","m":"Bíceps","rest":"1'30\" - 2'","video":"https://youtu.be/ceEzrv-Wo30","tips":"Banco con 1-2 puntos de reclinación, hombros quedan ligeramente por detrás de torso, intención de llevar codo hacia atrás al iniciar movimiento","row":108,"wk":[{"sets":4,"reps":"3x10-14 · +1*DS","rir":"1-0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":""},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"},{"sets":4,"reps":"3x10-14 · +1*DS","rir":"0"}],"maxRows":5},{"n":"Extensión triceps trasnuca (polea alta)","cat":"Aislamiento","m":"Tríceps","rest":"1'30\" - 2'","video":"https://youtu.be/FNFfkWZ0pko","tips":"Ligeramente inclinado para estar mas estable, con cuerda, intención de extender codo por encima de cabeza","row":113,"wk":[{"sets":3,"reps":"12 a 15","rir":"1-0"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"},{"sets":3,"reps":"12 a 15","rir":"0-fallo"}],"maxRows":6}]},{"id":"d3","label":"Día 3","name":"Pierna","headRow":137,"notesRow":191,"rpeRow":192,"exercises":[{"n":"Elevaciones laterales cruzado de pie","cat":"Aislamiento","m":"Deltoides medial","rest":"1'30\" - 2'","video":"https://youtube.com/shorts/AtqtKw4R6aA?feature=share","tips":"Colocado entre medias de poleas, intención de separar brazos hacia los lados y ligeramente hacia delante","row":140,"wk":[{"sets":3,"reps":"2x15-20 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"},{"sets":3,"reps":"2x15-20 · +1*DS","rir":"0"}],"maxRows":5},{"n":"Gemelo de pie unilateral con mancuerna","cat":"Aislamiento","m":"Gemelo","rest":"Alternar piernas","video":"https://www.youtube.com/watch?v=4ufpI-0azCE&pp=ygUVdW5pbGF0ZXJhbCBjYWxmIHJhaXNl","tips":"2-3\" de pausa en estiramiento y lig pausa en max contracción.","row":145,"wk":[{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"},{"sets":3,"reps":"1x15-20 + 2*RP","rir":"0"}],"maxRows":5},{"n":"Curl femoral sentado maquina","cat":"Aislamiento","m":"Femoral/isquios","rest":"2-3'","video":"https://www.instagram.com/reel/CcyO6c8l-Ak/?utm_source=ig_web_copy_link","tips":"Ligera pausa en punto de max contracción. Empujar brazos contra apoyo para mantener estable en el banco","row":150,"wk":[{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"1-0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"},{"sets":4,"reps":"1x10-12 · 2x12-14 · +1*DS","rir":"0"}],"maxRows":5},{"n":"Hack squat","cat":"Multiarticular","m":"Cuádriceps","rest":"3-4'","video":"https://www.instagram.com/reel/CWWOjsEgqRO/?utm_source=ig_web_copy_link","tips":"Colocación de pies que nos permite maximo avance de rodillas sin levantar talon de plataforma. Intención de empujar buscando pegar lumbar contra el respaldo","row":155,"wk":[{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"2"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"2-1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"2-1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"2-1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"1"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"1-0"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"0"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"0"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"0"},{"sets":3,"reps":"2x6-8 · 1x8-10","rir":"0"}],"maxRows":6},{"n":"Extensión cuadriceps en máquina","cat":"Aislamiento","m":"Cuádriceps","rest":"2-3'","video":"https://youtu.be/RfzZvcvhmE8","tips":"No pegar patadon y controlar el inicio del movimiento. Pausa de 1\" en parte superior del movimiento","row":170,"wk":[{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"},{"sets":2,"reps":"12 a 15","rir":"1-0"}],"maxRows":5},{"n":"Crunch en máquina","cat":"Aislamiento","m":"Core/Abdomen","rest":"60-90\"","video":"https://www.youtube.com/watch?v=o_0WrejFbAw&pp=ygUYYWJkb21pbmFsIG1hY2hpbmUgY3J1bmNo","tips":"Intención de redondearte al hacer movimiento, buscando expulsar aire y contraer abdomen","row":175,"wk":[{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"},{"sets":2,"reps":"15 a 20","rir":"0"}],"maxRows":5},{"n":"Skullcrushers de pie en polea unilateral","cat":"Aislamiento","m":"Tríceps","rest":"Alternar brazos / 60-90\" al terminar","video":"https://youtube.com/shorts/fg8CJDKBS7w?feature=share","tips":"Intención de llevar tu mano hacia tu hombro/cabeza, buscando aplastar tu biceps contra tu antebrazo y contrayendo tu biceps","row":180,"wk":[{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"},{"sets":3,"reps":"2x12-15 · +1*DS","rir":"1-0"}],"maxRows":6}]}]};
+
 // ---- Estado ----
 const store = {
   get(){ try{return JSON.parse(localStorage.getItem('entrenoData')||'{}');}catch(e){return {};} },
   set(d){ localStorage.setItem('entrenoData', JSON.stringify(d)); }
 };
-let state = { week: parseInt(localStorage.getItem('curWeek')||'15'), day: PROGRAM.days[0].id };
+const BLOCKS = [
+  {id:'b2', name:'Bloque 2', min:15, max:60},
+  {id:'b3', name:'Bloque 3', min:1,  max:B3.weeks},
+];
+const state = {
+  block: localStorage.getItem('curBlock') || 'b3',
+  week: { b2: parseInt(localStorage.getItem('curWeek')||'15'), b3: parseInt(localStorage.getItem('curWeek_b3')||'1') },
+  day:  { b2: PROGRAM.days[0].id, b3: localStorage.getItem('curDay_b3') || B3.days[0].id },
+};
+function blockDef(){ return BLOCKS.find(b=>b.id===state.block); }
+function curWeek(){ return state.week[state.block]; }
 
-function key(w,dayId,exIdx){ return `w${w}_${dayId}_${exIdx}`; }
+function key(w,dayId,exIdx){ return `w${w}_${dayId}_${exIdx}`; }            // bloque 2 (sin cambios)
+function k3(w,dayId,exIdx){ return `b3_w${w}_${dayId}_${exIdx}`; }          // bloque 3 series
+function s3(w,dayId){ return `b3_s_w${w}_${dayId}`; }                        // bloque 3 sesión (fecha, notas, RPE)
+function wk3(w){ return `b3_wk_w${w}`; }                                     // bloque 3 semana (pasos, cardio)
 
-// ---- Iconos por grupo muscular (SVG, offline) ----
+// ---- Iconos ----
 const ICONS = {
   pectoral:'<svg viewBox="0 0 24 24"><path d="M4 7c3-1 5-1 8 0 3-1 5-1 8 0"/><path d="M4 7c0 5 2 8 8 9 6-1 8-4 8-9"/><path d="M12 8v8"/></svg>',
   espalda:'<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M12 6c-3 0-6 1-8 4M12 6c3 0 6 1 8 4"/><path d="M12 12c-3 0-5 1-7 3M12 12c3 0 5 1 7 3"/></svg>',
@@ -217,108 +254,228 @@ function muscleIcon(m){
   return ICONS.default;
 }
 
-// ---- Render ----
 const $ = s=>document.querySelector(s);
 const content = $('#content');
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---- Pestañas de bloque ----
+function renderBlockTabs(){
+  const wrap=$('#blockTabs'); wrap.innerHTML='';
+  BLOCKS.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='blk'+(b.id===state.block?' active':'');
+    el.textContent=b.id==='b3'? b.name+' · actual' : b.name;
+    el.onclick=()=>{ state.block=b.id; localStorage.setItem('curBlock',b.id); renderAll(); };
+    wrap.appendChild(el);
+  });
+}
 
 function renderDayTabs(){
   const wrap = $('#dayTabs'); wrap.innerHTML='';
-  PROGRAM.days.forEach(d=>{
+  const days = state.block==='b3'
+    ? [...B3.days, {id:'semana',label:'Semana',name:'Excel'}]
+    : PROGRAM.days;
+  days.forEach(d=>{
     const el = document.createElement('div');
-    el.className = 'day-tab'+(d.id===state.day?' active':'');
+    el.className = 'day-tab'+(d.id===state.day[state.block]?' active':'');
     el.innerHTML = `<span class="dt-lbl">${d.label}</span><span class="dt-name">${d.name}</span>`;
-    el.onclick = ()=>{ state.day=d.id; renderDayTabs(); renderContent(); };
+    el.onclick = ()=>{ state.day[state.block]=d.id; if(state.block==='b3')localStorage.setItem('curDay_b3',d.id); renderDayTabs(); renderContent(); };
     wrap.appendChild(el);
   });
 }
 
 function renderContent(){
+  $('#progWrap').style.display = (state.block==='b3' && state.day.b3==='semana') ? 'none' : '';
+  if(state.block==='b2') return renderB2();
+  if(state.day.b3==='semana') return renderB3Week();
+  return renderB3Day();
+}
+
+// =====================================================================
+//  BLOQUE 2 (render original)
+// =====================================================================
+function renderB2(){
   const data = store.get();
-  const day = PROGRAM.days.find(d=>d.id===state.day);
+  const day = PROGRAM.days.find(d=>d.id===state.day.b2);
+  const week = state.week.b2;
   content.innerHTML='';
   let totalFields=0, filledFields=0;
 
-  // Steps card
-  const stepsKey = `steps_w${state.week}_${day.id}`;
+  const stepsKey = `steps_w${week}_${day.id}`;
   const stepsVal = data[stepsKey]!=null ? data[stepsKey] : '';
   const stepsCard = document.createElement('div');
   stepsCard.className='steps-card';
   stepsCard.innerHTML=`
-    <div class="steps-ico"><svg viewBox="0 0 24 24"><path d="M9 4c-1.5 0-2.5 1.5-2 4 .4 2 .5 3.5 0 5-.5 1.5 0 3 1.5 3s2-1.5 1.5-3.5c-.3-1.2 0-2 .5-3.5"/><circle cx="8.5" cy="19.5" r="1.5"/><path d="M15 6c1.5.3 2 2 1.3 4.3-.6 2-.5 3.2.2 4.7.6 1.4 0 2.8-1.4 3s-2.2-1-1.8-3c.2-1.2 0-2-.6-3.4"/><circle cx="16" cy="20" r="1.5"/></svg></div>
+    <div class="steps-ico">${STEP_SVG}</div>
     <div class="steps-body">
       <div class="steps-lbl">Pasos del día</div>
       <div class="steps-goal">Objetivo <b>8.000</b> · media semanal</div>
     </div>
     <input class="steps-inp ${stepsVal!==''?'filled':''}" inputmode="numeric" placeholder="—" value="${stepsVal}" id="stepsInp">`;
   content.appendChild(stepsCard);
-  const si = stepsCard.querySelector('#stepsInp');
-  si.addEventListener('input',e=>{
+  stepsCard.querySelector('#stepsInp').addEventListener('input',e=>{
     const d=store.get(); d[stepsKey]=e.target.value; store.set(d);
     e.target.classList.toggle('filled', e.target.value!=='');
     debouncedToast();
   });
 
   day.exercises.forEach((ex,exIdx)=>{
-    const k = key(state.week, day.id, exIdx);
+    const k = key(week, day.id, exIdx);
     const saved = data[k] || { sets:[], notes:'' };
-    // ensure at least prescribed sets exist as rows
     const rowCount = Math.max(ex.sets, saved.sets.length);
-
     const card = document.createElement('div');
     card.className='ex-card';
-
     let rows='';
     for(let i=0;i<rowCount;i++){
       const s = saved.sets[i]||{};
       const wf = s.weight!=null&&s.weight!==''?'filled':'';
       const rf = s.reps!=null&&s.reps!==''?'filled':'';
       const irf = s.rir!=null&&s.rir!==''?'filled':'';
-      totalFields+=3;
-      if(wf)filledFields++; if(rf)filledFields++; if(irf)filledFields++;
+      totalFields+=3; if(wf)filledFields++; if(rf)filledFields++; if(irf)filledFields++;
       rows+=`<div class="set-row">
         <div class="set-num">${i+1}</div>
-        <div class="unit"><input class="inp ${wf}" inputmode="decimal" placeholder="—" value="${s.weight??''}" data-k="${k}" data-i="${i}" data-f="weight"><small>kg</small></div>
-        <input class="inp ${rf}" inputmode="numeric" placeholder="—" value="${s.reps??''}" data-k="${k}" data-i="${i}" data-f="reps">
-        <input class="inp ${irf}" inputmode="numeric" placeholder="—" value="${s.rir??''}" data-k="${k}" data-i="${i}" data-f="rir">
+        <div class="unit"><input class="inp ${wf}" inputmode="decimal" placeholder="—" value="${esc(s.weight)}" data-k="${k}" data-i="${i}" data-f="weight"><small>kg</small></div>
+        <input class="inp ${rf}" inputmode="numeric" placeholder="—" value="${esc(s.reps)}" data-k="${k}" data-i="${i}" data-f="reps">
+        <input class="inp ${irf}" inputmode="numeric" placeholder="—" value="${esc(s.rir)}" data-k="${k}" data-i="${i}" data-f="rir">
       </div>`;
     }
-
     card.innerHTML=`
       <div class="ex-head">
         <div class="ex-top">
-          <div class="ex-title-wrap">
-            <div class="ex-ico">${muscleIcon(ex.m)}</div>
-            <div class="ex-name">${ex.n}</div>
-          </div>
+          <div class="ex-title-wrap"><div class="ex-ico">${muscleIcon(ex.m)}</div><div class="ex-name">${ex.n}</div></div>
           <div class="ex-tag">${ex.m}</div>
         </div>
-        <div class="ex-meta">
-          <span>🎯 <b>${ex.reps}</b></span>
-          <span>RIR <b>${ex.rir}</b></span>
-          <span>⏱ <b>${ex.rest}</b></span>
-          <span>${ex.t}</span>
-        </div>
+        <div class="ex-meta"><span>🎯 <b>${ex.reps}</b></span><span>RIR <b>${ex.rir}</b></span><span>⏱ <b>${ex.rest}</b></span><span>${ex.t}</span></div>
       </div>
       <div class="sets">
-        <div class="set-row set-hdr">
-          <div></div><div class="th">Peso</div><div class="th">Reps</div><div class="th">RIR</div>
-        </div>
+        <div class="set-row set-hdr"><div></div><div class="th">Peso</div><div class="th">Reps</div><div class="th">RIR</div></div>
         ${rows}
-        <button class="add-set" data-k="${k}">+ añadir serie</button>
+        <div class="row-actions"><button class="add-set" data-k="${k}">+ añadir serie</button></div>
         <button class="notes-btn" data-notes="${k}">＋ nota</button>
-        <textarea class="notes-box hidden" id="notes_${k}" placeholder="Sensaciones, ajustes, dolor…">${saved.notes||''}</textarea>
+        <textarea class="notes-box hidden" id="notes_${k}" placeholder="Sensaciones, ajustes, dolor…">${esc(saved.notes)}</textarea>
+      </div>`;
+    content.appendChild(card);
+  });
+  setProgress(totalFields,filledFields);
+  bindSetInputs(false);
+}
+
+// =====================================================================
+//  BLOQUE 3
+// =====================================================================
+const COLORS = {up2:'var(--p-up2)',up1:'var(--p-up1)',eq:'var(--p-eq)',dn1:'var(--p-dn1)',dn2:'var(--p-dn2)'};
+const num = v=>{ if(v==null||v==='')return null; const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?null:n; };
+// Misma lógica que el formato condicional de la hoja (columna MEJORA)
+function progress(w,r,pw,pr){
+  w=num(w); r=num(r); pw=num(pw); pr=num(pr);
+  if(w==null||r==null||pw==null||pr==null) return null;
+  if(w>pw && r>pr) return 'up2';
+  if((w>pw)!==(r>pr)) return 'up1';
+  if(w===pw && r===pr) return 'eq';
+  if(w<pw && r<pr) return 'dn2';
+  return 'dn1';
+}
+function target(ex,w){ return ex.wk[Math.min(w,ex.wk.length)-1]; }
+
+function renderB3Day(){
+  const data = store.get();
+  const week = state.week.b3;
+  const day = B3.days.find(d=>d.id===state.day.b3);
+  content.innerHTML='';
+  let totalFields=0, filledFields=0;
+
+  // Sesión: fecha
+  const sk = s3(week,day.id);
+  const sess = data[sk] || {};
+  const head = document.createElement('div');
+  head.className='panel';
+  head.innerHTML=`
+    <div class="two">
+      <div class="field" style="margin:0"><label>Fecha</label><input type="date" id="sessDate" value="${esc(sess.date)}"></div>
+      <div class="field" style="margin:0"><label>Semana ${week} · ${day.label}</label>
+        <button class="btn sec" id="todayBtn" style="padding:10px">Hoy</button></div>
+    </div>`;
+  content.appendChild(head);
+  const saveSess=(f,v)=>{ const d=store.get(); d[sk]=Object.assign(d[sk]||{}, {[f]:v}); store.set(d); debouncedToast(); };
+  head.querySelector('#sessDate').addEventListener('change',e=>saveSess('date',e.target.value));
+  head.querySelector('#todayBtn').onclick=()=>{ const t=todayISO(); head.querySelector('#sessDate').value=t; saveSess('date',t); };
+
+  day.exercises.forEach((ex,exIdx)=>{
+    const k = k3(week, day.id, exIdx);
+    const saved = data[k] || { sets:[] };
+    const prev = data[k3(week-1, day.id, exIdx)] || { sets:[] };
+    const t = target(ex,week);
+    const rowCount = Math.min(ex.maxRows, Math.max(t.sets||1, saved.sets.length));
+    const card = document.createElement('div');
+    card.className='ex-card';
+    let rows='';
+    for(let i=0;i<rowCount;i++){
+      const s = saved.sets[i]||{}, p = prev.sets[i]||{};
+      const wf = s.weight!=null&&s.weight!==''?'filled':'';
+      const rf = s.reps!=null&&s.reps!==''?'filled':'';
+      totalFields+=2; if(wf)filledFields++; if(rf)filledFields++;
+      const pg = progress(s.weight,s.reps,p.weight,p.reps);
+      rows+=`<div class="set-row b3">
+        <div class="set-num">${i+1}</div>
+        <div class="unit"><input class="inp ${wf}" inputmode="decimal" placeholder="${esc(p.weight)||'—'}" value="${esc(s.weight)}" data-k="${k}" data-i="${i}" data-f="weight"><small>kg</small></div>
+        <input class="inp ${rf}" inputmode="numeric" placeholder="${esc(p.reps)||'—'}" value="${esc(s.reps)}" data-k="${k}" data-i="${i}" data-f="reps">
+        <span class="pdot" id="dot_${k}_${i}" style="${pg?`background:${COLORS[pg]};border-color:transparent`:''}"></span>
+      </div>`;
+    }
+    const hasPrev = prev.sets.some(s=>s&&(s.weight||s.reps));
+    card.innerHTML=`
+      <div class="ex-head">
+        <div class="ex-top">
+          <div class="ex-title-wrap"><div class="ex-ico">${muscleIcon(ex.m)}</div><div class="ex-name">${esc(ex.n)}</div></div>
+          <div class="ex-tag">${esc(ex.m)}</div>
+        </div>
+        <div class="ex-meta">
+          <span>🎯 <b>${esc(t.reps)}</b></span>
+          <span>RIR <b>${esc(t.rir)}</b></span>
+          <span>⏱ <b>${esc(ex.rest)}</b></span>
+        </div>
+        <div class="ex-links">
+          ${ex.tips?`<button data-tips="${k}">💡 Técnica</button>`:''}
+          ${ex.video?`<a href="${esc(ex.video)}" target="_blank" rel="noopener">▶︎ Vídeo</a>`:''}
+        </div>
+        <div class="tips hidden" id="tips_${k}">${esc(ex.tips)}</div>
+      </div>
+      <div class="sets">
+        <div class="set-row b3 set-hdr"><div></div><div class="th">Peso</div><div class="th">Reps</div><div></div></div>
+        ${rows}
+        <div class="row-actions">
+          ${hasPrev?`<button class="add-set" data-copyprev="${exIdx}">↺ copiar sem. ${week-1}</button>`:''}
+          <button class="add-set" data-k="${k}" data-max="${ex.maxRows}" ${rowCount>=ex.maxRows?'disabled':''}>+ serie</button>
+        </div>
       </div>`;
     content.appendChild(card);
   });
 
-  // progress bar
-  const pct = totalFields? Math.round(filledFields/totalFields*100):0;
-  $('#progFill').style.width = pct+'%';
+  // Sensaciones + RPE
+  const end = document.createElement('div');
+  end.className='panel';
+  end.innerHTML=`
+    <div class="field"><label>Anotaciones / sensaciones</label><textarea id="sessNotes" placeholder="Cómo ha ido, molestias, ajustes…">${esc(sess.notes)}</textarea></div>
+    <div class="field" style="margin:0"><label>RPE del entreno (1-10)</label><input id="sessRpe" inputmode="decimal" value="${esc(sess.rpe)}" placeholder="—"></div>`;
+  content.appendChild(end);
+  end.querySelector('#sessNotes').addEventListener('input',e=>saveSess('notes',e.target.value));
+  end.querySelector('#sessRpe').addEventListener('input',e=>saveSess('rpe',e.target.value));
 
-  bindInputs();
+  setProgress(totalFields,filledFields);
+  bindSetInputs(true);
+
+  content.querySelectorAll('[data-tips]').forEach(b=>b.onclick=()=>document.getElementById('tips_'+b.dataset.tips).classList.toggle('hidden'));
+  content.querySelectorAll('[data-copyprev]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.copyprev, d=store.get();
+    const src=d[k3(week-1,day.id,i)]; if(!src) return;
+    const cur=d[k3(week,day.id,i)]||{sets:[]};
+    if(cur.sets.some(s=>s&&(s.weight||s.reps)) && !confirm('¿Sobrescribir lo ya apuntado en este ejercicio?')) return;
+    d[k3(week,day.id,i)]={sets:src.sets.map(s=>({weight:s.weight||'',reps:s.reps||''}))};
+    store.set(d); renderContent(); debouncedToast();
+  });
 }
 
-function bindInputs(){
+function bindSetInputs(isB3){
   content.querySelectorAll('.inp').forEach(inp=>{
     inp.addEventListener('input',e=>{
       const {k,i,f}=e.target.dataset;
@@ -328,15 +485,17 @@ function bindInputs(){
       data[k].sets[+i][f]=e.target.value;
       store.set(data);
       e.target.classList.toggle('filled', e.target.value!=='');
-      debouncedToast();
-      updateProgress();
+      if(isB3) updateDot(k,+i,data);
+      debouncedToast(); recountProgress();
     });
   });
-  content.querySelectorAll('.add-set').forEach(b=>{
+  content.querySelectorAll('.add-set[data-k]').forEach(b=>{
     b.onclick=()=>{
       const k=b.dataset.k; const data=store.get();
+      const cur = content.querySelectorAll(`.inp[data-k="${k}"][data-f="weight"]`).length;
+      if(b.dataset.max && cur>=+b.dataset.max) return;
       if(!data[k]) data[k]={sets:[],notes:''};
-      data[k].sets.push({});
+      while(data[k].sets.length<cur+1) data[k].sets.push({});
       store.set(data); renderContent();
     };
   });
@@ -353,41 +512,191 @@ function bindInputs(){
     });
   });
 }
+function updateDot(k,i,data){
+  const m=k.match(/^b3_w(\d+)_(.+)_(\d+)$/); if(!m) return;
+  const prevK=`b3_w${+m[1]-1}_${m[2]}_${m[3]}`;
+  const s=(data[k].sets[i])||{}, p=((data[prevK]||{sets:[]}).sets[i])||{};
+  const pg=progress(s.weight,s.reps,p.weight,p.reps);
+  const dot=document.getElementById(`dot_${k}_${i}`);
+  if(dot){ dot.style.background=pg?COLORS[pg]:''; dot.style.borderColor=pg?'transparent':''; }
+}
+function setProgress(t,f){ $('#progFill').style.width=(t?Math.round(f/t*100):0)+'%'; }
+function recountProgress(){
+  const ins=[...content.querySelectorAll('.inp')];
+  setProgress(ins.length, ins.filter(i=>i.value!=='').length);
+}
 
-function updateProgress(){
-  const data=store.get();
-  const day=PROGRAM.days.find(d=>d.id===state.day);
-  let t=0,f=0;
-  day.exercises.forEach((ex,exIdx)=>{
-    const k=key(state.week,day.id,exIdx);
-    const saved=data[k]||{sets:[]};
-    const rc=Math.max(ex.sets,saved.sets.length);
-    for(let i=0;i<rc;i++){const s=saved.sets[i]||{};['weight','reps','rir'].forEach(fl=>{t++;if(s[fl]!=null&&s[fl]!=='')f++;});}
+// =====================================================================
+//  BLOQUE 3 · pestaña "Semana / Excel"
+// =====================================================================
+function colLetter(n){ let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26);} return s; }
+function weekStartCol(w){ return 11 + 8*(w-1); }   // K = semana 1, S = semana 2…
+function fmtNum(v){
+  if(v==null||v==='') return '';
+  const n=num(v); if(n==null) return String(v);
+  const s=String(n);
+  return localStorage.getItem('decimal')==='punto' ? s : s.replace('.',',');
+}
+function fmtDate(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function todayISO(){ const t=new Date(); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; }
+
+// Bloque de 2 columnas (PESO, REPS) desde la 1ª serie del día hasta la última
+function dayBlockTSV(w,day,data){
+  const first=day.exercises[0].row;
+  let last=first;
+  const map={};
+  day.exercises.forEach((ex,i)=>{
+    const sets=(data[k3(w,day.id,i)]||{sets:[]}).sets;
+    sets.forEach((s,j)=>{ if(j<ex.maxRows && s && (s.weight||s.reps)){ map[ex.row+j]=[fmtNum(s.weight),fmtNum(s.reps)]; last=Math.max(last,ex.row+j);} });
   });
-  $('#progFill').style.width=(t?Math.round(f/t*100):0)+'%';
+  const lines=[]; let count=0;
+  for(let r=first;r<=last;r++){ const v=map[r]; if(v)count++; lines.push(v?v.join('\t'):'\t'); }
+  return {tsv:lines.join('\n'), first, last, count};
 }
 
-// toast
+async function copyText(txt,msg){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0,txt.length); document.execCommand('copy'); ta.remove();
+  }
+  showToast(msg||'Copiado');
+}
+
+function renderB3Week(){
+  const data=store.get();
+  const w=state.week.b3;
+  const wk=data[wk3(w)]||{};
+  const c=weekStartCol(w), L=colLetter;
+  content.innerHTML='';
+
+  // Pasos + cardio
+  const p1=document.createElement('div'); p1.className='panel';
+  p1.innerHTML=`
+    <h3>Semana ${w}</h3>
+    <div class="field"><label>Media de pasos semanal · objetivo ${esc(B3.stepsGoal)}</label><input id="wkSteps" inputmode="numeric" value="${esc(wk.steps)}" placeholder="p. ej. 8200"></div>
+    <div class="field" style="margin:0"><label>Cardio realizado</label><input id="wkCardio" value="${esc(wk.cardio)}" placeholder="p. ej. 2x30 min elíptica"></div>
+    <p style="margin-top:8px">Objetivo: ${esc(B3.cardioGoal)}</p>`;
+  content.appendChild(p1);
+  const saveWk=(f,v)=>{ const d=store.get(); d[wk3(w)]=Object.assign(d[wk3(w)]||{}, {[f]:v}); store.set(d); debouncedToast(); };
+  p1.querySelector('#wkSteps').addEventListener('input',e=>saveWk('steps',e.target.value));
+  p1.querySelector('#wkCardio').addEventListener('input',e=>saveWk('cardio',e.target.value));
+
+  // Pasar al Excel
+  const p2=document.createElement('div'); p2.className='panel';
+  let html=`<h3>Pasar al Excel</h3>
+    <p>Abre la pestaña <b>REGISTRO ENTRENO</b>. Para cada día: pulsa <b>Copiar</b>, toca la celda indicada en la hoja y <b>pega</b>. Se rellenan PESO y REPS de todas las series del día de una vez.</p>`;
+  B3.days.forEach(day=>{
+    const b=dayBlockTSV(w,day,data);
+    html+=`<div class="cellrow">
+      <div class="ref">${L(c+4)}${b.first}</div>
+      <div class="what"><b>${day.label} · ${day.name}</b><small>${b.count? b.count+' series · filas '+b.first+'–'+b.last : 'Sin datos todavía'}</small></div>
+      <button data-copyday="${day.id}" ${b.count?'':'disabled'}>Copiar</button>
+    </div>`;
+  });
+  html+=`<p style="margin-top:12px">Celdas sueltas (toca para copiar el valor):</p>`;
+  const single=[];
+  single.push({ref:`${L(c)}16`, what:'Media de pasos', val:fmtNum(wk.steps)});
+  single.push({ref:`${L(c)}19`, what:'Cardio', val:wk.cardio||''});
+  B3.days.forEach(day=>{
+    const s=data[s3(w,day.id)]||{};
+    single.push({ref:`${L(c+2)}${day.headRow+1}`, what:`${day.label} · fecha`, val:fmtDate(s.date)});
+    single.push({ref:`${L(c)}${day.notesRow}`, what:`${day.label} · anotaciones`, val:s.notes||''});
+    single.push({ref:`${L(c)}${day.rpeRow}`, what:`${day.label} · RPE`, val:fmtNum(s.rpe)});
+  });
+  single.forEach((s,i)=>{
+    html+=`<div class="cellrow">
+      <div class="ref">${s.ref}</div>
+      <div class="what">${s.what}<small>${s.val?esc(s.val):'—'}</small></div>
+      <button data-copycell="${i}" ${s.val?'':'disabled'}>Copiar</button>
+    </div>`;
+  });
+  p2.innerHTML=html;
+  content.appendChild(p2);
+  p2.querySelectorAll('[data-copyday]').forEach(b=>b.onclick=()=>{
+    const day=B3.days.find(d=>d.id===b.dataset.copyday);
+    const r=dayBlockTSV(w,day,store.get());
+    copyText(r.tsv,`Copiado · pega en ${L(c+4)}${r.first}`);
+  });
+  p2.querySelectorAll('[data-copycell]').forEach(b=>b.onclick=()=>{ const s=single[+b.dataset.copycell]; copyText(s.val,`Copiado · pega en ${s.ref}`); });
+
+  // Ajustes
+  const dec=localStorage.getItem('decimal')||'coma';
+  const p3=document.createElement('div'); p3.className='panel';
+  p3.innerHTML=`<h3>Decimales al copiar</h3>
+    <p>Si al pegar un peso como 22,5 la hoja no lo reconoce como número, cambia esto.</p>
+    <div class="seg"><button data-dec="coma" class="${dec==='coma'?'on':''}">22,5 (coma)</button><button data-dec="punto" class="${dec==='punto'?'on':''}">22.5 (punto)</button></div>`;
+  content.appendChild(p3);
+  p3.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{ localStorage.setItem('decimal',b.dataset.dec); renderContent(); });
+
+  // Leyenda
+  const p4=document.createElement('div'); p4.className='panel';
+  p4.innerHTML=`<h3>Leyenda de progresión</h3><p>Cada serie se compara con la misma serie de la semana anterior.</p>
+    <div class="legend">
+      <i style="background:var(--p-up2)"></i><span>Progreso en carga y repes</span>
+      <i style="background:var(--p-up1)"></i><span>Progreso en carga o repes</span>
+      <i style="background:var(--p-eq)"></i><span>Iguala repes y carga</span>
+      <i style="background:var(--p-dn1)"></i><span>Empeora en repes o carga</span>
+      <i style="background:var(--p-dn2)"></i><span>Empeora en repes y carga</span>
+    </div>`;
+  content.appendChild(p4);
+
+  // Copia de seguridad
+  const p5=document.createElement('div'); p5.className='panel';
+  p5.innerHTML=`<h3>Copia de seguridad</h3>
+    <p>Todo se guarda solo en este iPhone. Haz una copia de vez en cuando (incluye todos los bloques).</p>
+    <div class="two"><button class="btn sec" id="bkExport">Exportar</button><label class="btn sec" style="text-align:center">Importar<input type="file" id="bkImport" accept="application/json,.json" hidden></label></div>`;
+  content.appendChild(p5);
+  p5.querySelector('#bkExport').onclick=exportBackup;
+  p5.querySelector('#bkImport').onchange=importBackup;
+}
+
+function exportBackup(){
+  const payload={app:'entreno',version:3,exported:new Date().toISOString(),data:store.get(),
+    prefs:{curWeek:localStorage.getItem('curWeek'),curWeek_b3:localStorage.getItem('curWeek_b3'),decimal:localStorage.getItem('decimal')}};
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+  const name=`entreno-backup-${todayISO()}.json`;
+  const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:name}).catch(()=>{}); return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importBackup(e){
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const p=JSON.parse(rd.result);
+      if(!p||p.app!=='entreno'||typeof p.data!=='object') throw 0;
+      if(!confirm('Esto reemplaza todos los datos de este iPhone por los de la copia. ¿Continuar?')) return;
+      store.set(p.data);
+      if(p.prefs){ Object.entries(p.prefs).forEach(([k,v])=>{ if(v!=null) localStorage.setItem(k,v); }); }
+      location.reload();
+    }catch(err){ alert('Este archivo no es una copia de seguridad de Entreno (entreno-backup-….json).'); }
+  };
+  rd.readAsText(f);
+}
+
+// ---- toast ----
 let toastTimer;
-function debouncedToast(){
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{
-    const t=$('#toast'); t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'),900);
-  },400);
+function showToast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1400); }
+function debouncedToast(){ clearTimeout(toastTimer); toastTimer=setTimeout(()=>showToast('Guardado'),400); }
+
+const STEP_SVG='<svg viewBox="0 0 24 24"><path d="M9 4c-1.5 0-2.5 1.5-2 4 .4 2 .5 3.5 0 5-.5 1.5 0 3 1.5 3s2-1.5 1.5-3.5c-.3-1.2 0-2 .5-3.5"/><circle cx="8.5" cy="19.5" r="1.5"/><path d="M15 6c1.5.3 2 2 1.3 4.3-.6 2-.5 3.2.2 4.7.6 1.4 0 2.8-1.4 3s-2.2-1-1.8-3c.2-1.2 0-2-.6-3.4"/><circle cx="16" cy="20" r="1.5"/></svg>';
+
+// ---- semana ----
+$('#wkPrev').onclick=()=>{ const b=blockDef(); if(state.week[b.id]>b.min){state.week[b.id]--;saveWeek();} };
+$('#wkNext').onclick=()=>{ const b=blockDef(); if(state.week[b.id]<b.max){state.week[b.id]++;saveWeek();} };
+function saveWeek(){
+  localStorage.setItem('curWeek',state.week.b2);
+  localStorage.setItem('curWeek_b3',state.week.b3);
+  $('#wkNum').textContent=curWeek(); renderContent();
 }
 
-// week nav
-$('#wkPrev').onclick=()=>{ if(state.week>15){state.week--;save();} };
-$('#wkNext').onclick=()=>{ if(state.week<60){state.week++;save();} };
-function save(){ $('#wkNum').textContent=state.week; localStorage.setItem('curWeek',state.week); renderContent(); }
+function renderAll(){ $('#wkNum').textContent=curWeek(); renderBlockTabs(); renderDayTabs(); renderContent(); }
+renderAll();
 
-// init
-$('#wkNum').textContent=state.week;
-renderDayTabs();
-renderContent();
-
-// register SW
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
